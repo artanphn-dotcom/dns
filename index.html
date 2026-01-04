@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNS Checker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🌍 DNS Checker A.V</h1>
+    <p class="subtitle">DNS monitoring with batch checks, DNSSEC, charts & world map</p>
+  </header>
+
+  <section class="controls">
+    <textarea id="domains" placeholder="example.com&#10;google.com&#10;cloudflare.com"></textarea>
+    <div class="action-panel">
+      <select id="type">
+        <optgroup label="DNS Records">
+            <option>A</option>
+            <option>AAAA</option>
+            <option>MX</option>
+            <option>TXT</option>
+            <option>CNAME</option>
+            <option>BIMI</option>
+            <option>DMARC</option>
+            <option>DKIM</option>
+            <option>SPF</option>
+            <option>NS</option>
+        </optgroup>
+        <optgroup label="Network Tools">
+            <option>ASN</option>
+            <option>ARIN</option>
+            <option>Ping</option>
+            <option>Trace</option>
+            <option>TCP</option>
+            <option>SSL</option>
+        </optgroup>
+      </select>
+      <button class="btn-primary" onclick="checkDNS()">▶ Run</button>
+      <button class="btn-secondary" onclick="toggleAuto()">⏱ Auto</button>
+      <button class="btn-secondary" onclick="exportCSV()">📄 CSV</button>
+      <button class="btn-secondary" onclick="toggleDark()">🌓 Dark/Light</button>
+    </div>
+  </section>
+
+  <section id="stats-cards-container" class="stats-cards">
+    <!-- Resolver stats will be dynamically inserted here -->
+  </section>
+
+  <section class="results-section">
+    <table>
+      <thead>
+        <tr>
+          <th>Domain</th>
+          <th>Resolver</th>
+          <th>IP</th>
+          <th>Result</th>
+          <th>Latency</th>
+          <th>DNSSEC</th>
+        </tr>
+      </thead>
+      <tbody id="results"></tbody>
+    </table>
+  </section>
+
+  <section id="map" style="height:400px;"></section>
+
+  <section class="charts">
+    <canvas id="latencyChart"></canvas>
+    <canvas id="successChart"></canvas>
+  </section>
+
+</div>
+
+<footer>
+    <div class="container">
+        <p>Created by Artan.V</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
